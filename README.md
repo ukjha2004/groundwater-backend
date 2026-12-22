@@ -25,7 +25,7 @@ Interactive docs: `/docs`.
 python -m venv venv
 venv\Scripts\activate          # Windows  (macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
-python train_model.py          # retrain + save metrics into the .pkl
+python train_model.py          # retrain, save .pkl and model_metrics.json
 uvicorn main:app --reload      # http://localhost:8000/docs
 ```
 

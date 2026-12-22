@@ -15,6 +15,7 @@ Endpoints
     GET  /monitoring-data  full dataset (kept for backward compatibility)
 """
 
+import json
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -36,6 +37,7 @@ from pydantic import BaseModel
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "groundwater_quality_model_final.pkl"
 DATASET_PATH = BASE_DIR / "groundwater_monitoring_dataset_3000.csv"
+METRICS_PATH = BASE_DIR / "model_metrics.json"
 
 
 # =====================================================
@@ -171,7 +173,8 @@ FEATURE_RANGES = {
 # =====================================================
 # MODEL METRICS
 # =====================================================
-# Preferred: metrics saved inside the .pkl by train_model.py.
+# Preferred: model_metrics.json, written by train_model.py.
+# Next: metrics saved inside the .pkl.
 # Fallback (older .pkl files): compute them on the first request that
 # needs them (not at startup, to keep Render cold starts short), then cache.
 
@@ -201,7 +204,10 @@ def _compute_metrics():
     }
 
 
+@lru_cache(maxsize=1)
 def get_metrics():
+    if METRICS_PATH.exists():
+        return json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     return model_package.get("metrics") or _compute_metrics()
 
 feature_importance = sorted(

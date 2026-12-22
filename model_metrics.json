@@ -1,0 +1,12 @@
+{
+  "validation": "5-Fold Group Cross-Validation (grouped by Well_ID)",
+  "r2_mean": 0.948829978666511,
+  "r2_std": 0.03238995558829404,
+  "mae_mean": 0.6264574000888021,
+  "rmse_mean": 0.7867670716546351,
+  "leave_one_well_out": {
+    "r2": 0.9674267188358806,
+    "mae": 0.6174597991985274,
+    "rmse": 0.7781836576854837
+  }
+}
